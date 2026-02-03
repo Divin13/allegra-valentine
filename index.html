@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Allégra 💘</title>
+  <style>
+    body {
+      background-color: #ffe6eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #d6336c;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      position: relative;
+      height: 200px;
+    }
+
+    button {
+      font-size: 1.2rem;
+      padding: 12px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background-color: #adb5bd;
+      color: white;
+      position: absolute;
+    }
+  </style>
+</head>
+
+<body>
+  <div>
+    <h1 id="question">Allégra… 💘<br>veux-tu être ma Valentine ?</h1>
+
+    <div class="buttons">
+      <button id="yes" onclick="yesClicked()">Oui 😍</button>
+      <button id="no" onmouseover="moveNo()">Non 🙈</button>
+    </div>
+  </div>
+
+  <script>
+    const noTexts = [
+      "Allégra… tu es sûre ? 😳",
+      "Vraiment sûre ? 🥺",
+      "Réfléchis encore… 💭",
+      "Ne me fais pas ça 😢",
+      "Mon cœur vacille là 💔",
+      "Tu joues avec le feu 😏",
+      "Allez… dis oui 😈"
+    ];
+
+    let noIndex = 0;
+
+    function moveNo() {
+      const noButton = document.getElementById("no");
+
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 60);
+
+      noButton.style.left = x + "px";
+      noButton.style.top = y + "px";
+
+      noButton.innerText = noTexts[noIndex % noTexts.length];
+      noIndex++;
+    }
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <h1 style="color:#ff4d6d;">
+          Allégra… 😍💖<br><br>
+          Je savais que tu dirais oui 💕<br><br>
+          Prépare-toi…<br>
+          cette Saint-Valentin va être inoubliable 😈🔥
+        </h1>
+      `;
+    }
+  </script>
+</body>
+</html>
